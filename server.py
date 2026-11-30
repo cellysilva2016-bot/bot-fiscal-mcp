@@ -2,6 +2,8 @@ import os
 import httpx
 from mcp.server.fastmcp import FastMCP
 
+PORT = int(os.environ.get("PORT", "10000"))
+
 mcp = FastMCP(
     "Bot Fiscal Reforma Tributaria",
     instructions=(
@@ -9,6 +11,8 @@ mcp = FastMCP(
         "Sempre consulte a ferramenta consultarBaseReformaTributaria antes "
         "de responder perguntas tributarias. Não invente fundamentos legais."
     ),
+    host="0.0.0.0",
+    port=PORT,
 )
 
 REST_URL = os.getenv(
